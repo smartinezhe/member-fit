@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\Role;
 use Database\Factories\AttendanceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,6 +37,26 @@ class Attendance extends Model
             'attended_on' => 'date',
             'checked_in_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Acota la consulta a las asistencias que el usuario puede ver (RF-23).
+     *
+     * Administrador y recepcionista ven todas; el entrenador solo las de sus
+     * socios asignados, incluso si el socio fue eliminado lógicamente después.
+     * Es la contraparte en listas de AttendancePolicy::view().
+     *
+     * @param  Builder<Attendance>  $query
+     */
+    #[Scope]
+    protected function visibleTo(Builder $query, User $user): void
+    {
+        if ($user->hasRole(Role::Trainer)) {
+            $query->whereHas(
+                'member',
+                fn (Builder $member) => $member->withTrashed()->where('trainer_id', $user->id),
+            );
+        }
     }
 
     /** @return BelongsTo<Member, $this> */
