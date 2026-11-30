@@ -195,6 +195,36 @@ class Member extends Model
     }
 
     /**
+     * Socios cuyo nombre, apellido, documento o teléfono coinciden con el texto
+     * (RF-11, RF-16).
+     *
+     * Cada palabra del texto debe coincidir con alguno de esos campos, en
+     * cualquier orden. El teléfono se compara solo con sus dígitos, porque se
+     * guarda así (RN-11). No distingue mayúsculas ni tildes: lo resuelve la
+     * collation de MySQL. Lo usan el check-in y el listado de asistencias.
+     *
+     * @param  Builder<Member>  $query
+     */
+    #[Scope]
+    protected function matchingSearch(Builder $query, string $term): void
+    {
+        foreach (preg_split('/\s+/', trim($term), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+            $like = '%'.addcslashes($word, '%_\\').'%';
+            $digits = preg_replace('/\D+/', '', $word);
+
+            $query->where(function (Builder $group) use ($like, $digits): void {
+                $group->where('first_name', 'like', $like)
+                    ->orWhere('last_name', 'like', $like)
+                    ->orWhere('document_number', 'like', $like);
+
+                if ($digits !== '') {
+                    $group->orWhere('phone', 'like', "%{$digits}%");
+                }
+            });
+        }
+    }
+
+    /**
      * Acota la consulta a los socios que el usuario puede ver (RN-13, RF-23).
      *
      * Administrador y recepcionista ven todos; el entrenador solo los que

@@ -44,25 +44,8 @@ class FindMembersForCheckIn
             return new MemberSearchResult($exact, true);
         }
 
-        $query = Member::query();
-
-        foreach (preg_split('/\s+/', $term, -1, PREG_SPLIT_NO_EMPTY) as $word) {
-            $like = '%'.addcslashes($word, '%_\\').'%';
-            // El teléfono se guarda solo con dígitos (RN-11): se compara así.
-            $digits = preg_replace('/\D+/', '', $word);
-
-            $query->where(function ($group) use ($like, $digits): void {
-                $group->where('first_name', 'like', $like)
-                    ->orWhere('last_name', 'like', $like)
-                    ->orWhere('document_number', 'like', $like);
-
-                if ($digits !== '') {
-                    $group->orWhere('phone', 'like', "%{$digits}%");
-                }
-            });
-        }
-
-        $members = $query
+        $members = Member::query()
+            ->matchingSearch($term)
             ->orderBy('first_name')
             ->orderBy('last_name')
             ->limit(self::MAX_RESULTS)

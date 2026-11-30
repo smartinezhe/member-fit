@@ -53,10 +53,16 @@ class Membership extends Model
         $query->whereNull('cancelled_at');
     }
 
-    /** @return BelongsTo<Member, $this> */
+    /**
+     * Socio de la membresía. Incluye al socio eliminado lógicamente: el historial
+     * y los pagos son registros históricos y deben seguir mostrando a quién
+     * pertenecen (RN-11).
+     *
+     * @return BelongsTo<Member, $this>
+     */
     public function member(): BelongsTo
     {
-        return $this->belongsTo(Member::class);
+        return $this->belongsTo(Member::class)->withTrashed();
     }
 
     /** @return BelongsTo<Plan, $this> */

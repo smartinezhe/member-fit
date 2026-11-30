@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\Role;
+use Carbon\CarbonInterface;
 use Database\Factories\AttendanceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -59,10 +60,34 @@ class Attendance extends Model
         }
     }
 
-    /** @return BelongsTo<Member, $this> */
+    /**
+     * Asistencias dentro de un rango de días, con extremos inclusivos (RN-10).
+     * Un extremo nulo deja el rango abierto de ese lado. Es el equivalente de
+     * Payment::paidBetween() y lo reutilizarán el listado y los reportes.
+     *
+     * @param  Builder<Attendance>  $query
+     */
+    #[Scope]
+    protected function attendedBetween(Builder $query, ?CarbonInterface $from, ?CarbonInterface $until): void
+    {
+        if ($from !== null) {
+            $query->where('attended_on', '>=', $from->toDateString());
+        }
+
+        if ($until !== null) {
+            $query->where('attended_on', '<=', $until->toDateString());
+        }
+    }
+
+    /**
+     * Socio que ingresó. Incluye al socio eliminado lógicamente: la asistencia
+     * es un registro histórico y debe seguir mostrando a quién pertenece (RN-11).
+     *
+     * @return BelongsTo<Member, $this>
+     */
     public function member(): BelongsTo
     {
-        return $this->belongsTo(Member::class);
+        return $this->belongsTo(Member::class)->withTrashed();
     }
 
     /**

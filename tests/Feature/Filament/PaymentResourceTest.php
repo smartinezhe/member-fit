@@ -115,3 +115,28 @@ it('totals only the payments left by the active filters (RF-15)', function () {
         ->filterTable('method', PaymentMethod::Transfer)
         ->assertTableColumnSummarySet('amount', 'total', 10000);
 });
+
+it('opens with the current month as the default date range (RF-15, 1A)', function () {
+    $this->travelTo('2026-11-24 10:00:00');
+    $inMonth = Payment::factory()->create(['paid_at' => '2026-11-10 09:00:00']);
+    $lastMonth = Payment::factory()->create(['paid_at' => '2026-10-31 23:59:59']);
+    $nextMonth = Payment::factory()->create(['paid_at' => '2026-12-01 00:00:00']);
+    $this->actingAs(User::factory()->admin()->create());
+
+    Livewire::test(ListPayments::class)
+        ->assertCanSeeTableRecords([$inMonth])
+        ->assertCanNotSeeTableRecords([$lastMonth, $nextMonth])
+        ->filterTable('paid_between', ['from' => null, 'until' => null])
+        ->assertCanSeeTableRecords([$inMonth, $lastMonth, $nextMonth]);
+});
+
+it('keeps showing the member of a payment after the member is soft deleted (RF-15)', function () {
+    $payment = Payment::factory()->create();
+    $payment->membership->member->update(['first_name' => 'Ana', 'last_name' => 'Gómez']);
+    $payment->membership->member->delete();
+    $this->actingAs(User::factory()->admin()->create());
+
+    Livewire::test(ListPayments::class)
+        ->assertCanSeeTableRecords([$payment])
+        ->assertSee('Ana Gómez');
+});

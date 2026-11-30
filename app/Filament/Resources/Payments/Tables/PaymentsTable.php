@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Payments\Tables;
 
 use App\Enums\PaymentMethod;
+use App\Filament\Filters\DateRangeFilter;
 use App\Models\Plan;
-use Filament\Forms\Components\DatePicker;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -32,11 +31,7 @@ class PaymentsTable
         return $table
             ->modifyQueryUsing(fn (Builder $query): Builder => $query
                 ->countedAsIncome()
-                ->with([
-                    // Incluye socios eliminados lógicamente: su pago sigue contando.
-                    'membership.member' => fn ($member) => $member->withTrashed(),
-                    'membership.plan',
-                ]))
+                ->with(['membership.member', 'membership.plan']))
             ->columns([
                 TextColumn::make('paid_at')
                     ->label('Fecha de pago')
@@ -56,23 +51,12 @@ class PaymentsTable
                     ->summarize(Sum::make('total')->label('Total')->money('COP')),
             ])
             ->filters([
-                // Rango de fechas con extremos inclusivos; uno vacío deja ese lado abierto (RN-09).
-                Filter::make('paid_between')
-                    ->label('Fecha de pago')
-                    ->schema([
-                        DatePicker::make('from')
-                            ->label('Desde')
-                            ->native(false)
-                            ->displayFormat('d/m/Y'),
-                        DatePicker::make('until')
-                            ->label('Hasta')
-                            ->native(false)
-                            ->displayFormat('d/m/Y'),
-                    ])
-                    ->query(fn (Builder $query, array $data): Builder => $query->paidBetween(
-                        filled($data['from'] ?? null) ? Carbon::parse($data['from']) : null,
-                        filled($data['until'] ?? null) ? Carbon::parse($data['until']) : null,
-                    )),
+                // Abre con el mes actual; un extremo vacío deja el rango abierto (RF-15, RN-09).
+                DateRangeFilter::make(
+                    'paid_between',
+                    'Fecha de pago',
+                    fn (Builder $query, ?Carbon $from, ?Carbon $until): Builder => $query->paidBetween($from, $until),
+                ),
                 SelectFilter::make('plan')
                     ->label('Plan')
                     ->options(fn (): array => Plan::query()->orderBy('name')->pluck('name', 'id')->all())

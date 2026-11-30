@@ -70,3 +70,10 @@ it('is the latest when it is the only membership of the member (RN-08)', functio
 
     expect($membership->isLatestNotCancelled())->toBeTrue();
 });
+
+it('keeps resolving the member after it is soft deleted (RN-11)', function () {
+    $membership = Membership::factory()->create();
+    $membership->member->delete();
+
+    expect($membership->fresh()->member)->not->toBeNull();
+});
