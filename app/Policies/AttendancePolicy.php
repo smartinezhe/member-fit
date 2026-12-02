@@ -48,6 +48,12 @@ class AttendancePolicy
         return $user->hasRole(Role::Admin, Role::Receptionist);
     }
 
+    /** Exportar el listado a Excel (RF-24): solo el administrador. */
+    public function export(User $user): bool
+    {
+        return $user->hasRole(Role::Admin);
+    }
+
     public function update(User $user, Attendance $attendance): bool
     {
         return false;

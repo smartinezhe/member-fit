@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Attendances\Tables;
 
 use App\Enums\Role;
+use App\Filament\Exports\AttendanceExporter;
 use App\Filament\Filters\DateRangeFilter;
 use App\Models\User;
 use Filament\Actions\DeleteAction;
+use Filament\Actions\ExportAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -52,9 +54,9 @@ class AttendancesTable
                 // Busca por nombre, apellido, documento o teléfono del socio, incluso eliminado.
                 TextColumn::make('member.full_name')
                     ->label('Socio')
-                    ->searchable(query: fn(Builder $query, string $search): Builder => $query->whereHas(
+                    ->searchable(query: fn (Builder $query, string $search): Builder => $query->whereHas(
                         'member',
-                        fn(Builder $member) => $member->withTrashed()->matchingSearch($search),
+                        fn (Builder $member) => $member->withTrashed()->matchingSearch($search),
                     )),
                 TextColumn::make('member.document_number')
                     ->label('Documento'),
@@ -69,24 +71,32 @@ class AttendancesTable
                 DateRangeFilter::make(
                     'attended_between',
                     'Fecha de asistencia',
-                    fn(Builder $query, ?Carbon $from, ?Carbon $until): Builder => $query->attendedBetween($from, $until),
+                    fn (Builder $query, ?Carbon $from, ?Carbon $until): Builder => $query->attendedBetween($from, $until),
                 ),
                 // El entrenador solo ve sus socios, así que el filtro no le sirve.
                 SelectFilter::make('trainer')
                     ->label('Entrenador')
-                    ->options(fn(): array => User::query()
+                    ->options(fn (): array => User::query()
                         ->where('role', Role::Trainer)
                         ->orderBy('name')
                         ->pluck('name', 'id')
                         ->all())
-                    ->query(fn(Builder $query, array $data): Builder => filled($data['value'] ?? null)
-                        ? $query->whereHas('member', fn(Builder $member) => $member->withTrashed()->where('trainer_id', $data['value']))
+                    ->query(fn (Builder $query, array $data): Builder => filled($data['value'] ?? null)
+                        ? $query->whereHas('member', fn (Builder $member) => $member->withTrashed()->where('trainer_id', $data['value']))
                         : $query)
                     ->visible(function (): bool {
                         $user = Auth::user();
 
                         return $user instanceof User && $user->hasRole(Role::Admin, Role::Receptionist);
                     }),
+            ])
+            // Exporta el listado tal como se ve, con sus filtros (RF-24, DP-11). Solo el administrador.
+            ->headerActions([
+                ExportAction::make()
+                    ->exporter(AttendanceExporter::class)
+                    ->label('Exportar a Excel')
+                    ->columnMapping(false)
+                    ->authorize('export'),
             ])
             ->recordActions([
                 DeleteAction::make()

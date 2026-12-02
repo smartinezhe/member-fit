@@ -31,6 +31,12 @@ class PaymentPolicy
         return $user->hasRole(Role::Admin);
     }
 
+    /** Exportar el listado a Excel (RF-25): solo el administrador. */
+    public function export(User $user): bool
+    {
+        return $user->hasRole(Role::Admin);
+    }
+
     public function create(User $user): bool
     {
         return false;

@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Payments\Tables;
 
 use App\Enums\PaymentMethod;
+use App\Filament\Exports\PaymentExporter;
 use App\Filament\Filters\DateRangeFilter;
 use App\Models\Plan;
+use Filament\Actions\ExportAction;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -66,6 +68,14 @@ class PaymentsTable
                 SelectFilter::make('method')
                     ->label('Método de pago')
                     ->options(PaymentMethod::class),
+            ])
+            // Exporta el listado tal como se ve, con sus filtros (RF-25, DP-11). Solo el administrador.
+            ->headerActions([
+                ExportAction::make()
+                    ->exporter(PaymentExporter::class)
+                    ->label('Exportar a Excel')
+                    ->columnMapping(false)
+                    ->authorize('export'),
             ])
             ->defaultSort('paid_at', 'desc')
             ->defaultPaginationPageOption(25);

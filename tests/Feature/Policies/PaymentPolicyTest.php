@@ -31,3 +31,13 @@ it('never lets anyone create, edit or delete payments (RN-04)', function (string
         ->and($user->can('restore', $payment))->toBeFalse()
         ->and($user->can('forceDelete', $payment))->toBeFalse();
 })->with(['admin', 'receptionist', 'trainer']);
+
+it('lets only admins export the payments list (RF-25)', function (string $state, bool $allowed) {
+    $user = User::factory()->{$state}()->create();
+
+    expect($user->can('export', Payment::class))->toBe($allowed);
+})->with([
+    'admin' => ['admin', true],
+    'receptionist' => ['receptionist', false],
+    'trainer' => ['trainer', false],
+]);

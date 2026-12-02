@@ -60,3 +60,13 @@ it('scopes the attendance list by role with visibleTo (RF-23)', function () {
         ->and(Attendance::query()->visibleTo($admin)->count())->toBe(3)
         ->and(Attendance::query()->visibleTo($receptionist)->count())->toBe(3);
 });
+
+it('lets only admins export the attendances list (RF-24)', function (string $state, bool $allowed) {
+    $user = User::factory()->{$state}()->create();
+
+    expect($user->can('export', Attendance::class))->toBe($allowed);
+})->with([
+    'admin' => ['admin', true],
+    'receptionist' => ['receptionist', false],
+    'trainer' => ['trainer', false],
+]);
