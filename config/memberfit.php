@@ -15,4 +15,7 @@ return [
     // Días de anticipación para marcar una membresía como "Por vencer" (RN-07).
     'expiry_alert_days' => (int) env('MEMBERSHIP_EXPIRY_ALERT_DAYS', 7),
 
+    // Máximo de filas de un reporte en PDF. Dompdf arma todo el documento en memoria.
+    'report_pdf_max_rows' => 1000,
+
 ];
