@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Actions\GetAttendanceMetrics;
 use App\Models\Attendance;
 use App\Models\Member;
+use App\Models\User;
 use App\Support\AttendanceMetrics;
 use Illuminate\Support\Carbon;
 
@@ -75,4 +76,31 @@ it('treats an inverted range as empty (RN-10)', function () {
     expect($metrics->total)->toBe(0)
         ->and($metrics->uniqueMembers)->toBe(0)
         ->and($metrics->dailyAverage)->toBe(0.0);
+});
+
+it('computes the metrics over the given query instead of every attendance (RN-10)', function () {
+    $trainer = User::factory()->trainer()->create();
+    $mine = Member::factory()->withTrainer($trainer)->create();
+    Attendance::factory()->for($mine)->create(['attended_on' => '2026-11-02']);
+    Attendance::factory()->for($mine)->create(['attended_on' => '2026-11-03']);
+    Attendance::factory()->create(['attended_on' => '2026-11-02']);
+
+    $query = Attendance::query()->whereHas('member', fn ($member) => $member->where('trainer_id', $trainer->id));
+
+    $metrics = app(GetAttendanceMetrics::class)->handle(Carbon::parse('2026-11-01'), Carbon::parse('2026-11-10'), $query);
+
+    expect($metrics->total)->toBe(2)
+        ->and($metrics->uniqueMembers)->toBe(1)
+        ->and($metrics->dailyAverage)->toBe(0.2);
+});
+
+it('ignores the ordering of the given query (RN-10)', function () {
+    Attendance::factory()->count(3)->create(['attended_on' => '2026-11-05']);
+
+    $query = Attendance::query()->orderBy('checked_in_at', 'desc');
+
+    $metrics = app(GetAttendanceMetrics::class)->handle(Carbon::parse('2026-11-01'), Carbon::parse('2026-11-10'), $query);
+
+    expect($metrics->total)->toBe(3)
+        ->and($metrics->uniqueMembers)->toBe(3);
 });
