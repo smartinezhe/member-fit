@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Payments\Tables;
 
+use App\Actions\GenerateIncomePdf;
 use App\Enums\PaymentMethod;
+use App\Filament\Actions\PdfExportAction;
 use App\Filament\Exports\PaymentExporter;
 use App\Filament\Filters\DateRangeFilter;
+use App\Models\Payment;
 use App\Models\Plan;
 use Filament\Actions\ExportAction;
 use Filament\Tables\Columns\Summarizers\Sum;
@@ -71,6 +74,12 @@ class PaymentsTable
             ])
             // Exporta el listado tal como se ve, con sus filtros (RF-25, DP-11). Solo el administrador.
             ->headerActions([
+                PdfExportAction::make(
+                    filter: 'paid_between',
+                    fileName: 'pagos',
+                    model: Payment::class,
+                    generate: fn (Builder $query, ?Carbon $from, ?Carbon $until, string $generatedBy): string => app(GenerateIncomePdf::class)->handle($query, $from, $until, $generatedBy),
+                ),
                 ExportAction::make()
                     ->exporter(PaymentExporter::class)
                     ->label('Exportar a Excel')

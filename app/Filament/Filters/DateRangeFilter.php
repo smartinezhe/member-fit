@@ -57,6 +57,21 @@ class DateRangeFilter
             });
     }
 
+    /**
+     * Lee el rango de un estado de filtro, con la forma ['from' => ..., 'until' => ...].
+     * Un extremo vacío o ausente queda en null (rango abierto de ese lado).
+     *
+     * @param  array<string, mixed>|null  $state
+     * @return array{0: ?Carbon, 1: ?Carbon}
+     */
+    public static function rangeFromState(?array $state): array
+    {
+        return [
+            self::toDate($state['from'] ?? null),
+            self::toDate($state['until'] ?? null),
+        ];
+    }
+
     private static function toDate(mixed $value): ?Carbon
     {
         return filled($value) ? Carbon::parse($value) : null;

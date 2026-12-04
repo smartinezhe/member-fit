@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Attendances\Tables;
 
+use App\Actions\GenerateAttendancePdf;
 use App\Enums\Role;
+use App\Filament\Actions\PdfExportAction;
 use App\Filament\Exports\AttendanceExporter;
 use App\Filament\Filters\DateRangeFilter;
+use App\Models\Attendance;
 use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ExportAction;
@@ -97,6 +100,12 @@ class AttendancesTable
                     ->label('Exportar a Excel')
                     ->columnMapping(false)
                     ->authorize('export'),
+                PdfExportAction::make(
+                    filter: 'attended_between',
+                    fileName: 'asistencias',
+                    model: Attendance::class,
+                    generate: fn (Builder $query, ?Carbon $from, ?Carbon $until, string $generatedBy): string => app(GenerateAttendancePdf::class)->handle($query, $from, $until, $generatedBy),
+                ),
             ])
             ->recordActions([
                 DeleteAction::make()

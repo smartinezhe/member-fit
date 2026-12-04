@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use Barryvdh\DomPDF\Facade\Pdf;
+use Barryvdh\DomPDF\PDF as DomPdf;
 use Carbon\CarbonInterface;
 use Illuminate\Validation\ValidationException;
 
@@ -30,13 +31,22 @@ class RenderReportPdf
     ];
 
     /**
+     * Arma el documento con las opciones cerradas del proyecto, sin generar aún los bytes.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function make(string $view, array $data): DomPdf
+    {
+        return Pdf::loadView($view, $data)
+            ->setOptions(self::OPTIONS, mergeWithDefaults: true);
+    }
+
+    /**
      * @param  array<string, mixed>  $data
      */
     public function handle(string $view, array $data): string
     {
-        return Pdf::loadView($view, $data)
-            ->setOptions(self::OPTIONS, mergeWithDefaults: true)
-            ->output();
+        return $this->make($view, $data)->output();
     }
 
     /**

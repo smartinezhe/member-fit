@@ -116,3 +116,13 @@ it('keeps Dompdf closed to remote resources, embedded PHP and embedded JavaScrip
         'enable_javascript' => false,
     ]);
 });
+
+it('applies the closed options to the Dompdf document, not only declares them (security)', function () {
+    $data = app(GenerateIncomePdf::class)->data(Payment::query(), null, null, 'Administrador');
+
+    $options = app(RenderReportPdf::class)->make('reports.income', $data)->getDomPDF()->getOptions();
+
+    expect($options->getIsRemoteEnabled())->toBeFalse()
+        ->and($options->getIsPhpEnabled())->toBeFalse()
+        ->and($options->getIsJavascriptEnabled())->toBeFalse();
+});
