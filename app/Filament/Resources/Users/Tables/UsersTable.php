@@ -45,6 +45,8 @@ class UsersTable
             ])
             ->recordActions([
                 EditAction::make(),
-            ]);
+            ])
+            // RNF-04: tablas paginadas de 25 registros.
+            ->defaultPaginationPageOption(25);
     }
 }
