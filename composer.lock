@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "380028c9ea5d17d2e69cba1dd49e0b33",
+    "content-hash": "de9b5f0af656d7c0a098ac2c8c70ed30",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -9089,6 +9089,134 @@
             "published-time": "2026-11-14T20:50:36+00:00"
         },
         {
+            "name": "brick/varexporter",
+            "version": "0.7.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brick/varexporter.git",
+                "reference": "b3a50b8f630a9ed5015ea3e1f00479af261ed80d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brick/varexporter/zipball/b3a50b8f630a9ed5015ea3e1f00479af261ed80d",
+                "reference": "b3a50b8f630a9ed5015ea3e1f00479af261ed80d",
+                "shasum": ""
+            },
+            "require": {
+                "nikic/php-parser": "^5.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "php-coveralls/php-coveralls": "^2.2",
+                "phpunit/phpunit": "^11.0",
+                "vimeo/psalm": "6.14.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Brick\\VarExporter\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "A powerful alternative to var_export(), which can export closures and objects without __set_state()",
+            "keywords": [
+                "var_export"
+            ],
+            "support": {
+                "issues": "https://github.com/brick/varexporter/issues",
+                "source": "https://github.com/brick/varexporter/tree/0.7.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/BenMorel",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-01-06T22:56:00+00:00",
+            "published-time": "2026-01-06T22:57:30+00:00"
+        },
+        {
+            "name": "composer/semver",
+            "version": "3.6.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/composer/semver.git",
+                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^5.3.2 || ^7.0 || ^8.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.11",
+                "symfony/phpunit-bridge": "^3 || ^7"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Composer\\Semver\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nils Adermann",
+                    "email": "naderman@naderman.de",
+                    "homepage": "http://www.naderman.de"
+                },
+                {
+                    "name": "Jordi Boggiano",
+                    "email": "j.boggiano@seld.be",
+                    "homepage": "http://seld.be"
+                },
+                {
+                    "name": "Rob Bast",
+                    "email": "rob.bast@gmail.com",
+                    "homepage": "http://robbast.nl"
+                }
+            ],
+            "description": "Version comparison library that offers utilities, version constraint parsing and validation.",
+            "keywords": [
+                "semantic",
+                "semver",
+                "validation",
+                "versioning"
+            ],
+            "support": {
+                "irc": "ircs://irc.libera.chat:6697/composer",
+                "issues": "https://github.com/composer/semver/issues",
+                "source": "https://github.com/composer/semver/tree/3.6.0"
+            },
+            "funding": [
+                {
+                    "url": "https://packagist.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/composer",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-10-29T09:13:34+00:00",
+            "published-time": "2026-10-29T09:14:11+00:00"
+        },
+        {
             "name": "doctrine/deprecations",
             "version": "1.2.0",
             "source": {
@@ -9452,6 +9580,517 @@
             },
             "time": "2025-03-19T14:43:43+00:00",
             "published-time": "2025-03-19T14:50:06+00:00"
+        },
+        {
+            "name": "laravel-lang/config",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/config.git",
+                "reference": "02f8229ffeb427fca74724157f8043d18af6de07"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/config/zipball/02f8229ffeb427fca74724157f8043d18af6de07",
+                "reference": "02f8229ffeb427fca74724157f8043d18af6de07",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/container": "^12.0 || ^13.0 || dev-master",
+                "illuminate/support": "^12.0 || ^13.0 || dev-master",
+                "laravel-lang/locale-list": "self.version",
+                "laravel-lang/locale-names": "self.version",
+                "laravel-lang/locales": "self.version",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "LaravelLang\\Config\\LangConfigServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "LaravelLang\\Config\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "The Laravel-Lang config package",
+            "keywords": [
+                "Laravel-lang",
+                "config",
+                "i18n",
+                "locales",
+                "localization",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/config/tree/20.0.0"
+            },
+            "time": "2026-12-06T00:01:52+00:00",
+            "published-time": "2026-12-06T03:05:53+00:00"
+        },
+        {
+            "name": "laravel-lang/exceptions",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/exceptions.git",
+                "reference": "9379442108e47be087598488700c34685af54974"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/exceptions/zipball/9379442108e47be087598488700c34685af54974",
+                "reference": "9379442108e47be087598488700c34685af54974",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "LaravelLang\\Exceptions\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "A set of exception classes for Laravel-Lang",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "localization",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-06T00:35:11+00:00",
+            "published-time": "2026-12-06T03:05:36+00:00"
+        },
+        {
+            "name": "laravel-lang/filesystem",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/filesystem.git",
+                "reference": "98d428e8cdc822d09b4888164f266a295aec7c90"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/filesystem/zipball/98d428e8cdc822d09b4888164f266a295aec7c90",
+                "reference": "98d428e8cdc822d09b4888164f266a295aec7c90",
+                "shasum": ""
+            },
+            "require": {
+                "brick/varexporter": "^0.7",
+                "composer-runtime-api": "^2.1",
+                "composer/semver": "^3.6",
+                "illuminate/container": "^12.0 || ^13.0 || dev-master",
+                "illuminate/filesystem": "^12.0 || ^13.0 || dev-master",
+                "illuminate/support": "^12.0 || ^13.0 || dev-master",
+                "laravel-lang/exceptions": "self.version",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "LaravelLang\\Filesystem\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "The Laravel-Lang Filesystem package.",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "localization",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-06T00:35:11+00:00",
+            "published-time": "2026-12-06T03:06:09+00:00"
+        },
+        {
+            "name": "laravel-lang/lang",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/lang.git",
+                "reference": "4f1b41d7990420c7ca5e6b09f9cec342c58b3baf"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/lang/zipball/4f1b41d7990420c7ca5e6b09f9cec342c58b3baf",
+                "reference": "4f1b41d7990420c7ca5e6b09f9cec342c58b3baf",
+                "shasum": ""
+            },
+            "require": {
+                "laravel-lang/library": "self.version",
+                "laravel-lang/publisher": "self.version",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://github.com/Laravel-Lang"
+                },
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                }
+            ],
+            "description": "Translations by native speakers for the Laravel ecosystem",
+            "homepage": "https://laravel-lang.com",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "localization",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-06T02:32:59+00:00",
+            "published-time": "2026-12-06T03:05:59+00:00"
+        },
+        {
+            "name": "laravel-lang/library",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/library.git",
+                "reference": "962db62b3367c3a7e89968ab9909f8da81ba2adb"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/library/zipball/962db62b3367c3a7e89968ab9909f8da81ba2adb",
+                "reference": "962db62b3367c3a7e89968ab9909f8da81ba2adb",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3"
+            },
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "A shared set of translated phrases for the Laravel-Lang ecosystem",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "locales",
+                "localization",
+                "translation",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-06T01:46:52+00:00",
+            "published-time": "2026-12-06T03:05:54+00:00"
+        },
+        {
+            "name": "laravel-lang/locale-list",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/locale-list.git",
+                "reference": "a8c832b7f5c0eadc649c075c25f84be811348a6a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/locale-list/zipball/a8c832b7f5c0eadc649c075c25f84be811348a6a",
+                "reference": "a8c832b7f5c0eadc649c075c25f84be811348a6a",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^12.0 || ^13.0 || dev-master",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "LaravelLang\\LocaleList\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "List of localizations available in Laravel Lang projects",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "locales",
+                "localization",
+                "translation",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-02T03:47:25+00:00",
+            "published-time": "2026-12-06T03:05:57+00:00"
+        },
+        {
+            "name": "laravel-lang/locale-names",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/locale-names.git",
+                "reference": "5aab889ec455f7d949ebd948524e96423a853064"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/locale-names/zipball/5aab889ec455f7d949ebd948524e96423a853064",
+                "reference": "5aab889ec455f7d949ebd948524e96423a853064",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "illuminate/support": "^12.0 || ^13.0 || dev-master",
+                "laravel-lang/config": "self.version",
+                "laravel-lang/exceptions": "self.version",
+                "laravel-lang/filesystem": "self.version",
+                "laravel-lang/library": "self.version",
+                "laravel-lang/locale-list": "self.version",
+                "php": "^8.3",
+                "symfony/polyfill-php86": "^1.43"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "LaravelLang\\LocaleNames\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "The project contains native translations of locale names",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "locale",
+                "locales",
+                "localization",
+                "translation",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-02T03:47:25+00:00",
+            "published-time": "2026-12-06T03:06:09+00:00"
+        },
+        {
+            "name": "laravel-lang/locales",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/locales.git",
+                "reference": "5cc0617ec5397d92c88e2f7e7d819724776f14a4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/locales/zipball/5cc0617ec5397d92c88e2f7e7d819724776f14a4",
+                "reference": "5cc0617ec5397d92c88e2f7e7d819724776f14a4",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^12.0 || ^13.0 || dev-master",
+                "laravel-lang/config": "self.version",
+                "laravel-lang/exceptions": "self.version",
+                "laravel-lang/filesystem": "self.version",
+                "laravel-lang/locale-list": "self.version",
+                "laravel-lang/locale-names": "self.version",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "LaravelLang\\Locales\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "Basic functionality for working with localizations",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "locales",
+                "localization",
+                "translation",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-02T03:47:25+00:00",
+            "published-time": "2026-12-06T03:06:04+00:00"
+        },
+        {
+            "name": "laravel-lang/publisher",
+            "version": "20.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Laravel-Lang/publisher.git",
+                "reference": "284a9e834a2d5f5b10b4fb58affda68853a8a644"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Laravel-Lang/publisher/zipball/284a9e834a2d5f5b10b4fb58affda68853a8a644",
+                "reference": "284a9e834a2d5f5b10b4fb58affda68853a8a644",
+                "shasum": ""
+            },
+            "require": {
+                "composer/semver": "^3.4",
+                "ext-json": "*",
+                "illuminate/console": "^12.0 || ^13.0 || dev-master",
+                "illuminate/container": "^12.0 || ^13.0 || dev-master",
+                "illuminate/filesystem": "^12.0 || ^13.0 || dev-master",
+                "illuminate/support": "^12.0 || ^13.0 || dev-master",
+                "laravel-lang/config": "self.version",
+                "laravel-lang/exceptions": "self.version",
+                "laravel-lang/filesystem": "self.version",
+                "laravel-lang/locale-list": "self.version",
+                "laravel-lang/locales": "self.version",
+                "laravel/prompts": ">=0.3.27",
+                "league/commonmark": "^2.10.7",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "LaravelLang\\Publisher\\LangPublisherServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "LaravelLang\\Publisher\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andrey Helldar",
+                    "email": "helldar@dragon-code.pro"
+                },
+                {
+                    "name": "Laravel-Lang Team",
+                    "homepage": "https://laravel-lang.com"
+                }
+            ],
+            "description": "Localization publisher for your Laravel application",
+            "keywords": [
+                "Laravel-lang",
+                "i18n",
+                "locales",
+                "localization",
+                "localizations",
+                "translation",
+                "translations"
+            ],
+            "support": {
+                "source": "https://github.com/Laravel-Lang/mona"
+            },
+            "time": "2026-12-06T00:35:11+00:00",
+            "published-time": "2026-12-06T03:05:38+00:00"
         },
         {
             "name": "laravel/agent-detector",
