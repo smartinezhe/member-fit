@@ -2,6 +2,5 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// La raíz lleva al inicio de sesión del panel de Filament (id "admin", path "admin").
+Route::redirect('/', '/admin/login');
