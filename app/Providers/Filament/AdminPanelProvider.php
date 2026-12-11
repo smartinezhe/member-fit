@@ -27,6 +27,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
+            // Marca: logo y favicon servidos desde public/.
+            ->brandLogo(asset('logo.svg'))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(asset('favicon.svg'))
             ->login()
             ->profile()
             ->databaseNotifications()
