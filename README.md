@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="public/logo.svg" alt="MemberFit" width="280">
+</p>
+
 # MemberFit
 
-Sistema de gestión de membresías y asistencia para gimnasios pequeños, construido como un monolito Laravel con un panel de administración en Filament.
+Sistema de gestión de membresías y asistencia para pequeños y medianos gimnasios.
 
 > Todos los datos de demostración son ficticios. El proyecto es un MVP: un gimnasio por instalación, sin despliegue en línea.
 
@@ -22,12 +26,40 @@ Funciones principales:
 
 ## El problema que resuelve
 
-Los gimnasios pequeños suelen no tener un sistema que gestione las membresías de sus socios ni controle su asistencia. Eso implica:
+Los pequeños y medianos gimnasios suelen no tener un sistema que gestione las membresías de sus socios ni controle su asistencia. Eso implica:
 
 - No saber con certeza quién tiene la membresía vigente al momento de ingresar.
 - No anticipar los vencimientos, lo que reduce las renovaciones oportunas.
 - Cobros y renovaciones sin registro ordenado, sin poder conocer los ingresos reales de cada mes.
 - Ausencia de datos de asistencia para evaluar la ocupación y la fidelidad de los socios.
+
+## Capturas de pantalla
+
+Capturas tomadas en escritorio con los datos ficticios de `PopulatedDemoSeeder` (500 socios). No se incluyen capturas de los reportes, del 2FA, del modo oscuro ni de la vista de teléfono.
+
+### Panel del administrador
+
+Indicadores, socios por vencer y gráficos de asistencias e ingresos.
+
+![Panel del administrador](docs/screenshots/01-admin-dashboard.png)
+
+### Check-in: acceso permitido
+
+Validación de vigencia por documento, con nombre, plan y días restantes.
+
+![Check-in con resultado Permitido](docs/screenshots/02-checkin-allowed.png)
+
+### Ficha del socio
+
+Datos del socio, estado con fecha de vencimiento e historial de membresías.
+
+![Ficha del socio](docs/screenshots/03-member-profile.png)
+
+### Listado de socios filtrado por estado
+
+Búsqueda y filtro por estado de membresía.
+
+![Listado de socios filtrado por estado](docs/screenshots/04-members-filtered.png)
 
 ## Arquitectura
 
@@ -155,7 +187,7 @@ php artisan test
 vendor\bin\pint --test
 ```
 
-Las pruebas usan la base `member_fit_testing`. Con DBngin encendido, la última ejecución registrada (10/12/2026) fue de 323 pruebas pasando.
+Las pruebas usan la base `member_fit_testing`. Con DBngin encendido, la última ejecución registrada (10/12/2026) fue de 327 pruebas pasando.
 
 ### Demostración ampliada: 500 socios (opcional)
 
@@ -195,7 +227,7 @@ php artisan migrate:fresh --seed
 
 > `migrate:fresh` borra todos los datos de la base `member_fit`.
 
-### Solución de problemas
+## Solución de problemas
 
 - **El panel se ve sin estilos:** borra el archivo `public\hot` (lo crea Vite en modo desarrollo) con `del public\hot` y ejecuta `pnpm run build`.
 - **Las exportaciones o el 2FA no responden:** comprueba que `php artisan queue:work` esté encendido.
