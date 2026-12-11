@@ -1,4 +1,21 @@
-@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import "../../../../vendor/filament/filament/resources/css/theme.css";
 
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
+
+/*
+ * Botón «Exportar a Excel» de los listados de reportes (verde).
+ *
+ * Filament calcula el color del texto con las variables --dark-text (modo oscuro)
+ * y --dark-hover-text (modo oscuro al pasar el mouse), que fija con clases
+ * `dark:fi-text-color-*`. Se usan dos clases en el selector para ganarle en
+ * especificidad a esas clases sin usar !important.
+ *
+ * Solo se cambian las variables del modo oscuro: el modo claro conserva el texto
+ * negro por defecto. El ícono del botón usa la misma variable, así que también
+ * queda blanco. La clase se asigna en ExportAction (PaymentsTable y AttendancesTable).
+ */
+.memberfit-export-excel.fi-color {
+    --dark-text: oklch(1 0 0);
+    --dark-hover-text: oklch(1 0 0);
+}

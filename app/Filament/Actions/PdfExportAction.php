@@ -9,6 +9,7 @@ use App\Models\User;
 use Closure;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Contracts\HasTable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -30,6 +31,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  *   máximo de PDF) se muestran como notificación y no se descarga nada.
  * - La descarga usa streamDownload: Livewire solo descarga respuestas de tipo
  *   StreamedResponse o BinaryFileResponse.
+ * - Estilo del botón: rojo (danger) con ícono de documento, para distinguirlo del
+ *   botón verde de Excel. Se define aquí para que todos los listados lo compartan.
  */
 class PdfExportAction
 {
@@ -43,8 +46,8 @@ class PdfExportAction
     {
         return Action::make('exportPdf')
             ->label('Exportar a PDF')
-            ->icon('heroicon-m-document-arrow-down')
-            ->color('gray')
+            ->icon(Heroicon::DocumentText)
+            ->color('danger')
             ->authorize(fn (): bool => Gate::allows('export', $model))
             ->action(function (Component $livewire) use ($filter, $fileName, $model, $generate): ?StreamedResponse {
                 Gate::authorize('export', $model);

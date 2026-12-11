@@ -13,6 +13,7 @@ use App\Models\Attendance;
 use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ExportAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -98,6 +99,9 @@ class AttendancesTable
                 ExportAction::make()
                     ->exporter(AttendanceExporter::class)
                     ->label('Exportar a Excel')
+                    ->icon(Heroicon::TableCells)
+                    ->color('success')
+                    ->extraAttributes(['class' => 'memberfit-export-excel'])
                     ->columnMapping(false)
                     ->authorize('export'),
                 PdfExportAction::make(
