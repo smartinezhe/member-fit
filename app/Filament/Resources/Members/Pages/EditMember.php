@@ -27,4 +27,10 @@ class EditMember extends EditRecord
             RestoreAction::make(),
         ];
     }
+
+    // Tras guardar los cambios, redirige al listado (tabla) del recurso.
+    protected function getRedirectUrl(): ?string
+    {
+        return $this->getResourceUrl();
+    }
 }
